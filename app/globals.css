@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Coastal Florida farm palette */
+    --background: 48 33% 97%;        /* warm off-white */
+    --foreground: 25 20% 15%;        /* dark warm brown */
+
+    --card: 48 25% 98%;
+    --card-foreground: 25 20% 15%;
+
+    --popover: 48 25% 98%;
+    --popover-foreground: 25 20% 15%;
+
+    /* Terracotta primary */
+    --primary: 18 65% 48%;
+    --primary-foreground: 48 33% 97%;
+
+    /* Sage secondary */
+    --secondary: 145 20% 45%;
+    --secondary-foreground: 48 33% 97%;
+
+    --muted: 48 15% 90%;
+    --muted-foreground: 25 10% 45%;
+
+    --accent: 145 20% 90%;
+    --accent-foreground: 145 30% 25%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 48 33% 97%;
+
+    --border: 25 15% 85%;
+    --input: 25 15% 85%;
+    --ring: 18 65% 48%;
+
+    --radius: 0.5rem;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-fraunces);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-fraunces), Georgia, serif;
+  }
+}
+
+/* Prose styles for blog markdown */
+.prose h1 { font-family: var(--font-fraunces), Georgia, serif; }
+.prose h2 { font-family: var(--font-fraunces), Georgia, serif; }
+.prose h3 { font-family: var(--font-fraunces), Georgia, serif; }
