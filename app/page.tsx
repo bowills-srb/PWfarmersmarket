@@ -84,7 +84,7 @@ export default async function HomePage() {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button asChild size="lg">
-                <Link href="/membership">Join Our CSA</Link>
+                <Link href="/membership/checkout">Join Our CSA</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
                 <Link href="/vendors">Meet the Vendors</Link>

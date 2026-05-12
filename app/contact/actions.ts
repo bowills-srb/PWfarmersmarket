@@ -2,8 +2,6 @@
 
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface ContactState {
   success: boolean;
   error: string;
@@ -27,6 +25,7 @@ export async function sendContactEmail(
   }
 
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     await resend.emails.send({
       from: "Point Washington Farmers Market <noreply@pwfarmersmarket.com>",
       to: "hello@pwfarmersmarket.com",

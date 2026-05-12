@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, Leaf } from "lucide-react";
+import { Menu, X, Leaf, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +14,11 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+interface Props {
+  user?: { email?: string } | null;
+}
+
+export function SiteHeader({ user }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -37,9 +41,18 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="ml-2">
-            <Link href="/membership">Join CSA</Link>
-          </Button>
+          {user ? (
+            <Button asChild size="sm" variant="outline" className="ml-2 gap-2">
+              <Link href="/account">
+                <User className="h-3.5 w-3.5" />
+                My Account
+              </Link>
+            </Button>
+          ) : (
+            <Button asChild size="sm" className="ml-2">
+              <Link href="/membership">Join CSA</Link>
+            </Button>
+          )}
         </nav>
 
         {/* Mobile toggle */}
@@ -70,11 +83,19 @@ export function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <Button asChild size="sm" className="mt-2 w-full">
-            <Link href="/membership" onClick={() => setOpen(false)}>
-              Join CSA
-            </Link>
-          </Button>
+          {user ? (
+            <Button asChild size="sm" variant="outline" className="mt-2 w-full">
+              <Link href="/account" onClick={() => setOpen(false)}>
+                My Account
+              </Link>
+            </Button>
+          ) : (
+            <Button asChild size="sm" className="mt-2 w-full">
+              <Link href="/membership" onClick={() => setOpen(false)}>
+                Join CSA
+              </Link>
+            </Button>
+          )}
         </nav>
       </div>
     </header>

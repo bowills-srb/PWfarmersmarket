@@ -111,7 +111,7 @@ export default async function MembershipPage() {
                     ~{tier.items_per_week} items per week
                   </p>
                   <Button asChild className="w-full" variant={i === 1 ? "default" : "outline"}>
-                    <Link href="/signup">Get Started</Link>
+                    <Link href="/membership/checkout">Get Started</Link>
                   </Button>
                 </CardContent>
               </Card>
@@ -139,7 +139,7 @@ export default async function MembershipPage() {
                   <p className="text-sm text-muted-foreground">{tier.desc}</p>
                   <p className="text-sm font-medium text-foreground">{tier.items}</p>
                   <Button asChild className="w-full" variant={i === 1 ? "default" : "outline"}>
-                    <Link href="/signup">Get Started</Link>
+                    <Link href="/membership/checkout">Get Started</Link>
                   </Button>
                 </CardContent>
               </Card>
